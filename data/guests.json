@@ -5965,5 +5965,35 @@
         "The Standard": "https://github.com/hassanhabib/The-Standard"
       }
     ]
+  },
+  "andrew-clymer": {
+    "PartitionKey": "andrew-clymer",
+    "RowKey": 20270119,
+    "DateTimeAsString": "01/19/2027, 11:00:00 AM",
+    "DateTimeUTC": "2027-01-19T19:00:00.000Z",
+    "GuestName": "Andrew Clymer",
+    "GuestHandle": "https://x.com/andrewclymer",
+    "GuestLink": "https://identityserver.com",
+    "IsPublished": false,
+    "Topic": "Password? No Thanks: Shipping Passkeys in ASP.NET Core",
+    "YouTubeVideoId": "",
+    "GuestBio": "Andrew Clymer is Co-Founder and Managing Director at Rock Solid Knowledge, where he leads the Identity and Access Management Division and helps grow the company’s product portfolio. He has programmed professionally in many languages, trained thousands of software developers, spoken at technical conferences worldwide, and co-authored Pro Asynchronous Programming with .NET.",
+    "HaveAudio": false,
+    "SpotifyLink": "",
+    "AmazonLink": "",
+    "APLink": "",
+    "Socials": [
+      {
+        "X": "https://x.com/andrewclymer"
+      },
+      {
+        "LinkedIn": "https://www.linkedin.com/in/andy-clymer/"
+      }
+    ],
+    "Links": [
+      {
+        "Identity Server": "https://identityserver.com"
+      }
+    ]
   }
 }
