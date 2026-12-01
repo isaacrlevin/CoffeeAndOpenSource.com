@@ -67,7 +67,7 @@
       {{- $searchData = $searchData | append $entry -}}
     {{- end -}}
   {{- end -}}
-  <script>window.SEARCH_GUESTS={{ $searchData | jsonify }};</script>
+  <script>window.SEARCH_GUESTS={{ $searchData | jsonify | safeJS }};</script>
 
   <!-- Global search overlay -->
   <div id="cos-search-overlay" class="cos-search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search">
