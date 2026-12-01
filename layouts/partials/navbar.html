@@ -1,7 +1,22 @@
 <nav class="cos-nav">
   <div class="cos-nav-inner">
     <a href="{{ "/" | relLangURL }}" class="cos-nav-logo">
-      <div class="cos-nav-logo-icon">☕</div>
+      <div class="cos-nav-logo-icon">
+        <svg width="22" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- 5 equalizer bars: bottom at y=14 -->
+          <rect x="6"  y="8" width="4" height="6"  rx="2" fill="white" opacity="0.55"/>
+          <rect x="11" y="5" width="4" height="9"  rx="2" fill="white" opacity="0.75"/>
+          <rect x="16" y="2" width="4" height="12" rx="2" fill="white"/>
+          <rect x="21" y="5" width="4" height="9"  rx="2" fill="white" opacity="0.75"/>
+          <rect x="26" y="8" width="4" height="6"  rx="2" fill="white" opacity="0.55"/>
+          <!-- Cup body -->
+          <path d="M3 16 L33 16 L30 28 Q29 31 26 31 L10 31 Q7 31 6 28 Z" fill="white"/>
+          <!-- Handle -->
+          <path d="M33 19.5 Q35.5 19.5 35.5 24 Q35.5 28.5 33 28.5" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <!-- Saucer -->
+          <line x1="2" y1="33" x2="34" y2="33" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+        </svg>
+      </div>
       Coffee &amp; Open Source
     </a>
     <ul class="cos-nav-links" id="cos-nav-links">
@@ -12,7 +27,13 @@
         {{- end -}}
       {{- end -}}
     </ul>
-    <button class="cos-nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('cos-nav-links').classList.toggle('open')">☰</button>
-    <a href="https://isaacl.dev/podcast-spotify" class="cos-nav-cta" target="_blank" rel="noopener">Subscribe Free</a>
+    <div class="cos-nav-right">
+      <button class="cos-nav-search-btn" id="cos-nav-search-btn" aria-label="Search (⌘K)">
+        <i class="fas fa-search"></i>
+        <span class="cos-nav-search-hint">⌘K</span>
+      </button>
+      <button class="cos-nav-toggle" aria-label="Toggle menu" id="cos-nav-toggle">☰</button>
+      <a href="https://isaacl.dev/podcast-spotify" class="cos-nav-cta" target="_blank" rel="noopener">Subscribe Free</a>
+    </div>
   </div>
 </nav>

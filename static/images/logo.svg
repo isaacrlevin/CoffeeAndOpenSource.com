@@ -1,0 +1,55 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="barGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="cupGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2d2d2d"/>
+      <stop offset="45%" stop-color="#1a1a1a"/>
+      <stop offset="100%" stop-color="#0f0f0f"/>
+    </linearGradient>
+    <linearGradient id="saucerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#323232"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Equalizer bars — bell-curve heights, bottom-aligned at y=76 -->
+  <g filter="url(#barGlow)">
+    <rect x="44" y="52" width="10" height="24" rx="5" fill="#F39200" opacity="0.35"/>
+    <rect x="61" y="38" width="10" height="38" rx="5" fill="#F39200" opacity="0.58"/>
+    <rect x="78" y="24" width="10" height="52" rx="5" fill="#F39200" opacity="0.80"/>
+    <rect x="95" y="16" width="10" height="60" rx="5" fill="#F39200"/>
+    <rect x="112" y="24" width="10" height="52" rx="5" fill="#F39200" opacity="0.80"/>
+    <rect x="129" y="38" width="10" height="38" rx="5" fill="#F39200" opacity="0.58"/>
+    <rect x="146" y="52" width="10" height="24" rx="5" fill="#F39200" opacity="0.35"/>
+  </g>
+
+  <!-- Cup body -->
+  <path d="M22 78 L178 78 L164 170 Q162 182 150 182 L50 182 Q38 182 36 170 Z" fill="url(#cupGrad)"/>
+
+  <!-- Left-side highlight for depth -->
+  <path d="M28 78 L52 78 L40 170 Q40 180 48 182 L50 182 Q38 182 36 170 Z" fill="white" opacity="0.045"/>
+
+  <!-- Coffee surface -->
+  <ellipse cx="100" cy="81" rx="78" ry="12" fill="#1a0a00"/>
+  <ellipse cx="100" cy="80" rx="71" ry="9"  fill="#3d1800"/>
+  <ellipse cx="100" cy="79" rx="61" ry="6"  fill="#522000"/>
+  <!-- Surface gloss -->
+  <ellipse cx="84"  cy="78.5" rx="16" ry="2.8" fill="white" opacity="0.07"/>
+
+  <!-- Handle -->
+  <path d="M174 110 Q196 110 196 134 Q196 158 174 158" stroke="#F39200" stroke-width="11" stroke-linecap="round"/>
+  <!-- Handle inner shading -->
+  <path d="M174 110 Q189 110 189 134 Q189 158 174 158" stroke="#b36b00" stroke-width="4"   stroke-linecap="round"/>
+
+  <!-- Saucer -->
+  <ellipse cx="100" cy="186" rx="82" ry="11" fill="#1e1e1e"/>
+  <ellipse cx="100" cy="184" rx="76" ry="8"  fill="url(#saucerGrad)"/>
+  <!-- Saucer gloss -->
+  <ellipse cx="90"  cy="183.5" rx="28" ry="3" fill="white" opacity="0.045"/>
+</svg>

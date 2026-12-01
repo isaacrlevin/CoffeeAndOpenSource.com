@@ -18,6 +18,7 @@
 
 <div class="cos-guests-controls">
   <input class="cos-search" type="search" id="cos-guest-search" placeholder="🔍  Search guests or topics…" aria-label="Search guests">
+  <div id="cos-pagination-info" class="cos-pagination-info-inline"></div>
 </div>
 
 <div class="cos-guest-list">
@@ -57,21 +58,95 @@
     </div>
     {{- end -}}
   </div>
+
+  <div class="cos-pagination-wrap">
+    <div id="cos-pagination" class="cos-pagination"></div>
+  </div>
 </div>
 
 <script>
 (function() {
-  var search = document.getElementById('cos-guest-search');
-  var rows = document.querySelectorAll('.cos-guest-row');
-  if (!search) return;
-  search.addEventListener('input', function() {
-    var q = this.value.toLowerCase().trim();
-    rows.forEach(function(row) {
-      var name = row.dataset.name || '';
-      var topic = row.dataset.topic || '';
-      row.style.display = (!q || name.includes(q) || topic.includes(q)) ? '' : 'none';
+  var PAGE_SIZE   = 24;
+  var currentPage = 1;
+
+  var searchEl  = document.getElementById('cos-guest-search');
+  var allRows   = Array.from(document.querySelectorAll('.cos-guest-row'));
+  var pagEl     = document.getElementById('cos-pagination');
+  var infoEl    = document.getElementById('cos-pagination-info');
+
+  function getVisible() {
+    var q = searchEl ? searchEl.value.toLowerCase().trim() : '';
+    return q ? allRows.filter(function(r) {
+      return (r.dataset.name||'').includes(q) || (r.dataset.topic||'').includes(q);
+    }) : allRows.slice();
+  }
+
+  function render() {
+    var visible    = getVisible();
+    var total      = visible.length;
+    var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    var start = (currentPage - 1) * PAGE_SIZE;
+    var end   = Math.min(start + PAGE_SIZE, total);
+
+    allRows.forEach(function(r) { r.style.display = 'none'; });
+    visible.slice(start, end).forEach(function(r) { r.style.display = ''; });
+
+    if (infoEl) {
+      infoEl.textContent = total === 0 ? 'No results' :
+        (start + 1) + '–' + end + ' of ' + total + ' guests';
+    }
+
+    if (!pagEl) return;
+    pagEl.innerHTML = '';
+    if (totalPages <= 1) return;
+
+    function btn(label, page, disabled, active) {
+      var b = document.createElement('button');
+      b.textContent = label;
+      if (disabled) b.disabled = true;
+      if (active)   b.classList.add('active');
+      b.addEventListener('click', function() {
+        currentPage = page;
+        render();
+        document.getElementById('cos-guest-grid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      return b;
+    }
+
+    function ellipsis() {
+      var s = document.createElement('span');
+      s.className = 'cos-pagination-ellipsis';
+      s.textContent = '…';
+      return s;
+    }
+
+    pagEl.appendChild(btn('← Prev', currentPage - 1, currentPage === 1, false));
+
+    if (totalPages <= 7) {
+      for (var i = 1; i <= totalPages; i++) pagEl.appendChild(btn(i, i, false, i === currentPage));
+    } else {
+      pagEl.appendChild(btn(1, 1, false, currentPage === 1));
+      if (currentPage > 3) pagEl.appendChild(ellipsis());
+      for (var i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) {
+        pagEl.appendChild(btn(i, i, false, i === currentPage));
+      }
+      if (currentPage < totalPages - 2) pagEl.appendChild(ellipsis());
+      pagEl.appendChild(btn(totalPages, totalPages, false, currentPage === totalPages));
+    }
+
+    pagEl.appendChild(btn('Next →', currentPage + 1, currentPage === totalPages, false));
+  }
+
+  if (searchEl) {
+    searchEl.addEventListener('input', function() {
+      currentPage = 1;
+      render();
     });
-  });
+  }
+
+  render();
 })();
 </script>
 

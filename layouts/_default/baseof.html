@@ -57,7 +57,119 @@
 
   {{- block "main" . -}}{{- end -}}
 
+  {{/* Build search index — embedded once per page */}}
+  {{- $searchData := slice -}}
+  {{- range $key, $g := site.Data.guests -}}
+    {{- if $g.IsPublished -}}
+      {{- $img := "/images/logo_old.jpg" -}}
+      {{- with $g.YouTubeVideoId -}}{{- $img = printf "https://i.ytimg.com/vi_webp/%s/hqdefault.webp" . -}}{{- end -}}
+      {{- $entry := dict "name" $g.GuestName "topic" (default "" $g.Topic) "url" (printf "/guest/%s.html" $g.PartitionKey) "img" $img -}}
+      {{- $searchData = $searchData | append $entry -}}
+    {{- end -}}
+  {{- end -}}
+  <script>window.SEARCH_GUESTS={{ $searchData | jsonify }};</script>
+
+  <!-- Global search overlay -->
+  <div id="cos-search-overlay" class="cos-search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="cos-search-modal">
+      <div class="cos-search-top">
+        <i class="fas fa-search cos-search-icon-fa"></i>
+        <input type="text" id="cos-global-search" class="cos-search-input" placeholder="Search guests and topics…" autocomplete="off" spellcheck="false">
+        <button id="cos-search-close" class="cos-search-close-btn" aria-label="Close search">✕</button>
+      </div>
+      <div id="cos-search-results" class="cos-search-results"></div>
+      <div class="cos-search-footer">
+        <span><kbd>↑↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
   <script>
+  (function() {
+    var overlay    = document.getElementById('cos-search-overlay');
+    var input      = document.getElementById('cos-global-search');
+    var resultsEl  = document.getElementById('cos-search-results');
+    var closeBtn   = document.getElementById('cos-search-close');
+    var searchBtn  = document.getElementById('cos-nav-search-btn');
+    var focused    = -1;
+
+    function esc(s) {
+      return String(s||'')
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function open() {
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden','false');
+      focused = -1;
+      setTimeout(function(){ input.focus(); }, 60);
+    }
+
+    function close() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden','true');
+      input.value = '';
+      resultsEl.innerHTML = '';
+      focused = -1;
+    }
+
+    function renderResults(q) {
+      var guests = window.SEARCH_GUESTS || [];
+      if (!q) { resultsEl.innerHTML = ''; return; }
+      var matches = guests.filter(function(g) {
+        return g.name.toLowerCase().includes(q) || (g.topic||'').toLowerCase().includes(q);
+      }).slice(0, 9);
+
+      if (!matches.length) {
+        resultsEl.innerHTML = '<div class="cos-search-empty">No results for &ldquo;' + esc(q) + '&rdquo;</div>';
+        return;
+      }
+      resultsEl.innerHTML = matches.map(function(g, i) {
+        return '<a href="' + esc(g.url) + '" class="cos-search-result" data-index="' + i + '">' +
+          '<img src="' + esc(g.img) + '" alt="" loading="lazy" onerror="this.src=\'/images/logo_old.jpg\'">' +
+          '<div><div class="cos-search-result-name">' + esc(g.name) + '</div>' +
+          '<div class="cos-search-result-topic">' + esc(g.topic) + '</div></div>' +
+          '</a>';
+      }).join('');
+    }
+
+    function moveFocus(dir) {
+      var items = resultsEl.querySelectorAll('.cos-search-result');
+      if (!items.length) return;
+      items[focused] && items[focused].classList.remove('focused');
+      focused = (focused + dir + items.length) % items.length;
+      items[focused].classList.add('focused');
+      items[focused].scrollIntoView({ block: 'nearest' });
+    }
+
+    if (searchBtn) searchBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) close(); });
+
+    input.addEventListener('input', function() {
+      focused = -1;
+      renderResults(this.value.toLowerCase().trim());
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); open(); return; }
+      if (!overlay.classList.contains('open')) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveFocus(1); return; }
+      if (e.key === 'ArrowUp')   { e.preventDefault(); moveFocus(-1); return; }
+      if (e.key === 'Enter') {
+        var item = resultsEl.querySelector('.cos-search-result.focused');
+        if (item) { close(); window.location.href = item.href; }
+      }
+    });
+
+    resultsEl.addEventListener('click', close);
+  })();
+
   document.addEventListener('DOMContentLoaded', function() {
     // Format dates
     document.querySelectorAll('.formatdate').forEach(function(el) {
@@ -69,13 +181,13 @@
     });
 
     // Mobile nav toggle
-    var toggle = document.querySelector('.cos-nav-toggle');
-    var navLinks = document.querySelector('.cos-nav-links');
+    var toggle   = document.getElementById('cos-nav-toggle');
+    var navLinks = document.getElementById('cos-nav-links');
     if (toggle && navLinks) {
-      toggle.addEventListener('click', function() {
+      toggle.addEventListener('click', function(e) {
+        e.stopPropagation();
         navLinks.classList.toggle('open');
       });
-      // Close on outside click
       document.addEventListener('click', function(e) {
         if (!toggle.contains(e.target) && !navLinks.contains(e.target)) {
           navLinks.classList.remove('open');
