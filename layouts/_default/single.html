@@ -1,0 +1,19 @@
+{{- define "main" -}}
+
+{{- partial "navbar.html" . -}}
+
+<div>
+  <div class="cos-page-header">
+    <div class="cos-page-header-inner">
+      <h1 class="cos-page-h1">{{ .Title }}</h1>
+    </div>
+  </div>
+
+  <div class="cos-page-content">
+    {{ .Content }}
+  </div>
+</div>
+
+{{- partial "footer.html" . -}}
+
+{{- end -}}

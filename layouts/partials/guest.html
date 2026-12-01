@@ -1,42 +1,18 @@
-{{- $articlesPerRow := .Site.Params.articlesPerRow -}}
-{{- if (eq $articlesPerRow 2) -}}
-<div class="column is-6">
-{{- else if (eq $articlesPerRow 3) -}}
-<div class="column is-4">
-{{- else if (eq $articlesPerRow 4) -}}
-<div class="column is-3">
-{{- else if (eq $articlesPerRow 5) -}}
-<div class="column is-one-fifth">
-{{- else if (eq $articlesPerRow 6) -}}
-<div class="column is-2">
-{{- else -}}
-<div class="column is-4">
-{{- end -}}
-  <div class="box">
-    <figure class="image is-3by2">
-       {{ if .YouTubeVideoId }}
-      <a href="guest/{{ $.PartitionKey }}.html">
-        <img src="https://i.ytimg.com/vi_webp/{{ .YouTubeVideoId }}/hqdefault.webp" alt="">
-      </a>
-      {{- else -}}
-      {{- $image := "" -}}
-      {{- $imgWidth := 0 -}}
-      {{- $imgHeight := 0 -}}
-        {{- $i := "/images/logo_old.jpg" -}}
-        {{- $image = resources.Get $i -}}
-        {{- $imgWidth = $image.Width -}}
-        {{- $imgHeight = $image.Height -}}
-
-      <a href="guest/{{ $.PartitionKey }}.html">
-        <img src="{{- $image.Permalink | relURL -}}" alt="">
-      </a>
-      {{ end }}
-    </figure>
-    <h3 class="title is-5 refresh-summary-title">
-      {{ .GuestName }}
-    </h3>
-    <p class="refresh-summary">
-         Recorded on <span style="font-size: 15px;"><span class="formatdate">{{ .DateTimeAsString }}</span></span>
-    </p>
+<div class="cos-ep-card">
+  <a href="guest/{{ .PartitionKey }}.html" class="cos-ep-thumb">
+    {{- if .YouTubeVideoId -}}
+    <img src="https://i.ytimg.com/vi_webp/{{ .YouTubeVideoId }}/hqdefault.webp" alt="{{ .GuestName }}" loading="lazy">
+    {{- else -}}
+    <img src="/images/logo_old.jpg" alt="{{ .GuestName }}" loading="lazy">
+    {{- end -}}
+    <div class="cos-ep-play"><i class="fas fa-play"></i></div>
+  </a>
+  <div class="cos-ep-body">
+    <div class="cos-ep-title">{{ .Topic | default .GuestName }}</div>
+    <div class="cos-ep-guest">{{ .GuestName }}</div>
+    <div class="cos-ep-footer">
+      <span class="cos-ep-topic">{{ .Topic | default "" | truncate 22 "" }}</span>
+      <span class="cos-ep-date"><span class="formatdate">{{ .DateTimeAsString }}</span></span>
+    </div>
   </div>
 </div>

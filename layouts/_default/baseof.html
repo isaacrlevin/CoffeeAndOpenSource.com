@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5RMLTXX');</script>
+
+  {{- $icon := .Site.Params.favicon -}}
+  <link rel="icon" href="{{ $icon }}">
+
+  {{- $guest := dict -}}
+  {{- if site.Data.guests -}}
+    {{- $guest = index site.Data.guests (lower .Page.Title) | default dict -}}
+  {{- end -}}
+
+  <title>
+    {{- if .IsHome -}}{{ .Site.Title }}
+    {{- else -}}{{ .Site.Title }}{{ " — " }}
+    {{- if $guest.GuestName -}}{{ $guest.GuestName }}
+    {{- else -}}{{ .Title }}
+    {{- end -}}
+    {{- end -}}
+  </title>
+
+  {{- $desc := .Site.Params.description -}}
+  {{- if $guest.GuestBio -}}{{- $desc = $guest.GuestBio | truncate 160 -}}{{- end -}}
+  <meta name="description" content="{{ $desc }}">
+
+  {{- $ogImage := "https://www.coffeeandopensource.com/images/logo.jpg" -}}
+  {{- if $guest.YouTubeVideoId -}}
+    {{- $ogImage = printf "https://i.ytimg.com/vi/%s/maxresdefault.jpg" $guest.YouTubeVideoId -}}
+  {{- end -}}
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ if $guest.GuestName }}{{ $guest.GuestName }}{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:image" content="{{ $ogImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ $ogImage }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5RMLTXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  {{- block "main" . -}}{{- end -}}
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Format dates
+    document.querySelectorAll('.formatdate').forEach(function(el) {
+      var raw = el.textContent.trim();
+      var d = new Date(raw);
+      if (!isNaN(d)) {
+        el.textContent = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      }
+    });
+
+    // Mobile nav toggle
+    var toggle = document.querySelector('.cos-nav-toggle');
+    var navLinks = document.querySelector('.cos-nav-links');
+    if (toggle && navLinks) {
+      toggle.addEventListener('click', function() {
+        navLinks.classList.toggle('open');
+      });
+      // Close on outside click
+      document.addEventListener('click', function(e) {
+        if (!toggle.contains(e.target) && !navLinks.contains(e.target)) {
+          navLinks.classList.remove('open');
+        }
+      });
+    }
+  });
+  </script>
+</body>
+</html>

@@ -1,187 +1,152 @@
 {{- define "main" -}}
 
-     <section class="hero is-fullheight is-default is-bold">
+{{- partial "navbar.html" . -}}
 
-        {{- partial "navbar.html" . -}}
+{{ with partialCached "func/GetGuestData" .Data.Term .Data.Term }}
 
-        {{- $homepage   := .Site.Params.homepage -}}
-        {{- $title      := index $homepage "title" -}}
-        {{- $subtitle   := index $homepage "subtitle" -}}
-        {{- $image      := index $homepage "image" -}}
-        {{ with partialCached "func/GetGuestData" .Data.Term .Data.Term }}
-        <section class="section is-medium">
-    <main>
-      <div class="post-header">
-        <h1>
-          {{ .GuestName }}
-          <br />
-          {{ if .IsPublished}}
-          Recorded on
-          {{ else }}
-          Scheduled for
-          {{end}}
-          <span id="dt" class="formatdate">{{ .DateTimeAsString }}</span>
-        </h1>
-    </div>
-    <div align="start" class="content">
-      {{ if .GuestBio }}
-      <p>
-        {{ safeHTML .GuestBio }}
-      </p>
-      {{ end }}
-      {{ if .YouTubeVideoId }}
-      <h2 id="the-show">
-        Live Stream Recording
-      </h2>
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/{{ .YouTubeVideoId }}"
-          title="YouTube video player"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-          style="position:absolute;top:0;left:0;width:100%;height:100%;">
-        </iframe>
-      </div>
-      <br>
-      {{ end }}
-      {{ if .HaveAudio}}
-      <p>
-        You can also listen to the audio directly:
-      </p>
-      <audio controls="">
-        <source src="https://podcasts.coffeeandopensource.com/interviews/{{ title .PartitionKey}}.mp3">
-      </audio>
-      <br /><br />
-      {{ end }}
-      {{ if .Links }}
-      <p>
-          Here are some links provided by {{ index (split (title .PartitionKey) "-") 0 }}:
-        </p>
-        <ul>
-        {{ range $value := .Links }}
-          {{ range $elem_key, $elem_val := $value }}
-            <li>
-              <a href="{{ $elem_val }}" target="_blank">{{ $elem_key }}</a>
-            </li>
-          {{ end }}
-        {{ end }}
-      </ul>
-      {{ end }}
-      {{ if .Socials }}
-        <p>
-          You can find {{ index (split (title .PartitionKey) "-") 0 }} on the following sites:
-        </p>
-        <ul>
-        <div style="text-align: center;">
-          {{ range $value := .Socials }}
-          {{ range $elem_key, $elem_val := $value }}
-            <li style="display: inline-block; margin-right: 10px;">
-              <a href="{{ $elem_val }}" target="_blank">
-              {{ if or (eq $elem_key "Blog") (eq $elem_key "Website") }}
-                <img src="/images/blog-icon.png" alt="{{ $elem_key }}" width="50px" title="{{ $elem_key }}">
-              {{ else }}
-                {{ if eq $elem_key "LinkedIn" }}
-                  <img src="/images/linkedin.png" alt="{{ $elem_key }}" width="50px" title="{{ $elem_key }}">
-                {{ else }}
-                <img src="https://cdn.simpleicons.org/{{ $elem_key }}/black/white" alt="{{ $elem_key}}" width="50px" title="{{ $elem_key }}" onerror="this.style.display='none'">
-                {{ end }}
-              {{ end }} </a>
-            </li>
-          {{ end }}
-        {{ end }}
-            </ul>
-      {{ end }}
-      <br />
-      {{ if or (.SpotifyLink) (.YouTubeVideoId) (.APLink) (.AmazonLink) }}
-        <p>
-          The interview is also available as a podcast, available almost anywhere you can listen to one.
-        </p>
-        <h2 id="listen">
-          Podcast Platforms
-        </h2>
-        {{ if .SpotifyLink }}
-          <a href="{{ .SpotifyLink }}" target="_blank">
-            <figure>
-              <img src="/images/spotify.png" width="200px">
-          </figure>
-          </a>
-        {{ end }}
-        {{ if .YouTubeVideoId }}
-        <a href="https://music.youtube.com/podcast/{{ .YouTubeVideoId}}" target="_blank">
-          <figure>
-            <img src="/images/youtube-music.png" width="200px">
-          </figure>
-        </a>
-        {{ end }}
-        {{ if .APLink }}
-        <a href="{{ .APLink }}" target="_blank">
-          <figure>
-            <img src="/images/apple-podcasts.png" width="200px">
-          </figure>
-        </a>
-        {{ end }}
-        {{ if .AmazonLink }}
-          <a href="{{ .AmazonLink }}" target="_blank">
-            <figure>
-              <img src="/images/amazon.png" width="200px">
-          </figure>
-          </a>
-        {{ end }}
-        <p>
-          There is also a <a href="https://isaacl.dev/podcast-rss" target="_blank">podcast RSS feed</a>, so you can add it to your podcast player of choice.
-        </p>
-        <br />
-        <br />
-        {{ end }}
-        <h1>Thanks for watching or listening!</h1>
-      </div>
-    </main>
-    <div style="display: none;">
-{{ if .GuestBio }}{{safeHTML .GuestBio }}{{ end }}
-<br />{{ if .Socials }}
-You can find {{ index (split (title .PartitionKey) "-") 0 }} on the following sites:<ul>{{ range $value := .Socials }}{{ range $elem_key, $elem_val := $value }}
-  <li>
-    <a href="{{ $elem_val }}" target="_blank">{{ $elem_key }}</a>
-  </li>{{ end }}{{ end }}
-</ul>{{ end }}{{ if .Links }}
-Here are some links provided by {{ index (split (title .PartitionKey) "-") 0 }}:<ul>
-        {{ range $value := .Links }}
-          {{ range $elem_key, $elem_val := $value }}
-  <li>
-    <a href="{{ $elem_val }}" target="_blank">{{ $elem_key }}</a>
-            </li>
-          {{ end }}
-        {{ end }}
-      </ul>
-      {{ end }}
-PLEASE SUBSCRIBE TO THE PODCAST<ul>
-  <li>
-    <a href="http://isaacl.dev/podcast-spotify" target="_blank" rel="noopener noreferer">Spotify</a>
-  </li>
-  <li>
-    <a href="http://isaacl.dev/podcast-apple" target="_blank" rel="noopener noreferer">Apple Podcasts</a>
-  </li>
-  <li>
-    <a href="http://isaacl.dev/podcast-youtube" target="_blank" rel="noopener noreferer">YouTube Music</a>
-  </li>
-  <li>
-    <a href="http://isaacl.dev/podcast-amazon" target="_blank" rel="noopener noreferer">Amazon Music</a>
-  </li>
-  <li>
-    <a href="http://isaacl.dev/podcast-rss" target="_blank" rel="noopener noreferer">RSS Feed</a>
-  </li>
-</ul>
-<p>You can check out more episodes of Coffee and Open Source on <a href="https://www.coffeeandopensource.com" target="_blank" rel="noopener noreferer">https://www.coffeeandopensource.com</a></p>
-<p>Coffee and Open Source is hosted by <a href="https://twitter.com/isaacrlevin" target="_blank" rel="noopener noreferer">Isaac Levin</a></p>
+<div style="max-width:1140px;margin:0 auto">
+  <div class="cos-breadcrumb">
+    <a href="/guests.html">Guests</a> › {{ .GuestName }}
+  </div>
 </div>
-{{end }}
-    {{- partial "footer.html" . -}}
-    <!-- Back To Top Button -->
-    <div id="backtotop">
-      <a href="#">
-        <i class="fas fa-angle-up" aria-hidden="true"></i>
-      </a>
+
+<div class="cos-guest-hero">
+  <div class="cos-guest-video-thumb">
+    {{- if .YouTubeVideoId -}}
+    <img src="https://i.ytimg.com/vi_webp/{{ .YouTubeVideoId }}/hqdefault.webp" alt="{{ .GuestName }}">
+    <a href="https://www.youtube.com/watch?v={{ .YouTubeVideoId }}" class="cos-guest-video-play" target="_blank" rel="noopener" title="Watch on YouTube">
+      <i class="fas fa-play"></i>
+    </a>
+    {{- else -}}
+    <img src="/images/logo_old.jpg" alt="{{ .GuestName }}" style="height:135px;object-fit:cover">
+    {{- end -}}
+  </div>
+  <div class="cos-guest-hero-info">
+    <div class="cos-guest-ep-num">
+      {{- if .IsPublished -}}Recorded on <span class="formatdate">{{ .DateTimeAsString }}</span>{{- else -}}Scheduled for <span class="formatdate">{{ .DateTimeAsString }}</span>{{- end -}}
     </div>
+    <h1 class="cos-guest-hero-name">{{ .GuestName }}</h1>
+    {{- if .Topic -}}
+    <div class="cos-guest-hero-role">{{ .Topic }}</div>
+    {{- end -}}
+    <div class="cos-guest-platform-row">
+      {{- if .YouTubeVideoId -}}
+      <a href="https://www.youtube.com/watch?v={{ .YouTubeVideoId }}" class="cos-pill cos-pill-yt" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
+      {{- end -}}
+      {{- if .SpotifyLink -}}
+      <a href="{{ .SpotifyLink }}" class="cos-pill cos-pill-sp" target="_blank" rel="noopener"><i class="fab fa-spotify"></i> Spotify</a>
+      {{- end -}}
+      {{- if .APLink -}}
+      <a href="{{ .APLink }}" class="cos-pill cos-pill-ap" target="_blank" rel="noopener"><i class="fas fa-podcast"></i> Apple</a>
+      {{- end -}}
+      {{- if .AmazonLink -}}
+      <a href="{{ .AmazonLink }}" class="cos-pill cos-pill-am" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon</a>
+      {{- end -}}
+    </div>
+  </div>
+</div>
+
+<div class="cos-guest-body">
+  <div>
+    {{- if .GuestBio -}}
+    <div class="cos-guest-bio-title">About {{ index (split (title .PartitionKey) "-") 0 }}</div>
+    <div class="cos-guest-bio-text">{{ safeHTML .GuestBio }}</div>
+    {{- end -}}
+
+    {{- if .YouTubeVideoId -}}
+    <div class="cos-guest-bio-title" style="margin-top:28px">Live Stream Recording</div>
+    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:20px">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ .YouTubeVideoId }}"
+        title="{{ .GuestName }} on Coffee &amp; Open Source"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        style="position:absolute;top:0;left:0;width:100%;height:100%">
+      </iframe>
+    </div>
+    {{- end -}}
+
+    {{- if .HaveAudio -}}
+    <div class="cos-guest-bio-title" style="margin-top:20px">Listen to the Audio</div>
+    <audio controls style="width:100%;margin-bottom:16px">
+      <source src="https://podcasts.coffeeandopensource.com/interviews/{{ title .PartitionKey }}.mp3">
+    </audio>
+    {{- end -}}
+
+    {{- if .Links -}}
+    <div class="cos-guest-bio-title" style="margin-top:20px">Links from {{ index (split (title .PartitionKey) "-") 0 }}</div>
+    <ul style="padding-left:20px;margin-bottom:16px">
+    {{- range $value := .Links -}}
+      {{- range $elem_key, $elem_val := $value -}}
+      <li style="font-size:13px;line-height:1.9"><a href="{{ $elem_val }}" target="_blank" rel="noopener" style="color:#F39200">{{ $elem_key }}</a></li>
+      {{- end -}}
+    {{- end -}}
+    </ul>
+    {{- end -}}
+
+    {{- if .Socials -}}
+    <div class="cos-guest-socials-title">Find {{ index (split (title .PartitionKey) "-") 0 }} online</div>
+    {{- range $value := .Socials -}}
+      {{- range $elem_key, $elem_val := $value -}}
+      <a href="{{ $elem_val }}" class="cos-guest-social-link" target="_blank" rel="noopener">
+        <div class="cos-guest-social-icon" style="
+          {{- if eq $elem_key "X" -}}background:#000;
+          {{- else if eq $elem_key "LinkedIn" -}}background:#0a66c2;
+          {{- else if eq $elem_key "GitHub" -}}background:#333;
+          {{- else if or (eq $elem_key "Blog") (eq $elem_key "Website") -}}background:#F39200;
+          {{- else -}}background:#555;
+          {{- end -}}
+        ">
+          {{- if eq $elem_key "X" -}}<i class="fab fa-x-twitter"></i>
+          {{- else if eq $elem_key "LinkedIn" -}}<i class="fab fa-linkedin"></i>
+          {{- else if eq $elem_key "GitHub" -}}<i class="fab fa-github"></i>
+          {{- else if or (eq $elem_key "Blog") (eq $elem_key "Website") -}}<i class="fas fa-globe"></i>
+          {{- else -}}<i class="fas fa-link"></i>
+          {{- end -}}
+        </div>
+        {{ $elem_key }}
+      </a>
+      {{- end -}}
+    {{- end -}}
+    {{- end -}}
+  </div>
+
+  <aside>
+    <div class="cos-sidebar-card">
+      <div class="cos-sidebar-title">Episode Info</div>
+      <div style="font-size:12px;color:#555;line-height:2">
+        <div><i class="fas fa-calendar" style="color:#F39200;width:16px"></i> <span class="formatdate">{{ .DateTimeAsString }}</span></div>
+        {{- if .Topic -}}<div><i class="fas fa-tag" style="color:#F39200;width:16px"></i> {{ .Topic }}</div>{{- end -}}
+        {{- if .HaveAudio -}}<div><i class="fas fa-headphones" style="color:#F39200;width:16px"></i> Audio available</div>{{- end -}}
+      </div>
+    </div>
+
+    {{- if or .SpotifyLink .APLink .YouTubeVideoId .AmazonLink -}}
+    <div class="cos-sidebar-card">
+      <div class="cos-sidebar-title">Listen On</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        {{- if .SpotifyLink -}}
+        <a href="{{ .SpotifyLink }}" class="cos-pill cos-pill-sp" target="_blank" rel="noopener" style="justify-content:center"><i class="fab fa-spotify"></i> Spotify</a>
+        {{- end -}}
+        {{- if .APLink -}}
+        <a href="{{ .APLink }}" class="cos-pill cos-pill-ap" target="_blank" rel="noopener" style="justify-content:center"><i class="fas fa-podcast"></i> Apple Podcasts</a>
+        {{- end -}}
+        {{- if .YouTubeVideoId -}}
+        <a href="https://www.youtube.com/watch?v={{ .YouTubeVideoId }}" class="cos-pill cos-pill-yt" target="_blank" rel="noopener" style="justify-content:center"><i class="fab fa-youtube"></i> YouTube</a>
+        {{- end -}}
+        {{- if .AmazonLink -}}
+        <a href="{{ .AmazonLink }}" class="cos-pill cos-pill-am" target="_blank" rel="noopener" style="justify-content:center"><i class="fab fa-amazon"></i> Amazon Music</a>
+        {{- end -}}
+        <a href="https://isaacl.dev/podcast-rss" class="cos-pill" style="border-color:#ee802f;color:#ee802f;justify-content:center" target="_blank" rel="noopener"><i class="fas fa-rss"></i> RSS Feed</a>
+      </div>
+    </div>
+    {{- end -}}
+  </aside>
+</div>
+
+{{- end }}
+
+{{- partial "footer.html" . -}}
+
 {{- end -}}

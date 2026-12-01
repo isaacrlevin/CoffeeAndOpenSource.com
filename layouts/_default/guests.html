@@ -1,3 +1,80 @@
-<section class="section is-medium">
+{{- define "main" -}}
 
-  </section>
+{{- partial "navbar.html" . -}}
+
+{{- $dataJ := slice -}}
+{{- range site.Data.guests -}}
+  {{- $dataJ = $dataJ | append . -}}
+{{- end -}}
+{{- $published := where $dataJ "IsPublished" true -}}
+{{- $sorted := sort $published "RowKey" "desc" -}}
+
+<div class="cos-page-header">
+  <div class="cos-page-header-inner">
+    <h1 class="cos-page-h1">All Guests</h1>
+    <p class="cos-page-sub">{{ len $published }} conversations with the builders, teachers, and advocates shaping open source.</p>
+  </div>
+</div>
+
+<div class="cos-guests-controls">
+  <input class="cos-search" type="search" id="cos-guest-search" placeholder="🔍  Search guests or topics…" aria-label="Search guests">
+</div>
+
+<div class="cos-guest-list">
+  <div class="cos-guest-grid" id="cos-guest-grid">
+    {{- range $sorted -}}
+    <div class="cos-guest-row" data-name="{{ .GuestName | lower }}" data-topic="{{ .Topic | lower }}">
+      <a href="/guest/{{ .PartitionKey }}.html" class="cos-guest-art">
+        {{- if .YouTubeVideoId -}}
+        <img src="https://i.ytimg.com/vi_webp/{{ .YouTubeVideoId }}/hqdefault.webp" alt="{{ .GuestName }}" loading="lazy">
+        {{- else -}}
+        <img src="/images/logo_old.jpg" alt="{{ .GuestName }}" loading="lazy">
+        {{- end -}}
+      </a>
+      <div class="cos-guest-row-info">
+        <a href="/guest/{{ .PartitionKey }}.html" style="text-decoration:none">
+          <div class="cos-guest-row-name">{{ .GuestName }}</div>
+        </a>
+        <div class="cos-guest-row-topic">{{ .Topic }}</div>
+        <div class="cos-guest-row-tags">
+          {{- if .Topic -}}<span class="cos-guest-tag">{{ .Topic | truncate 20 "" }}</span>{{- end -}}
+        </div>
+      </div>
+      <div class="cos-guest-row-links">
+        <div class="cos-guest-row-date"><span class="formatdate">{{ .DateTimeAsString }}</span></div>
+        <div class="cos-icon-links">
+          {{- if .YouTubeVideoId -}}
+          <a href="https://www.youtube.com/watch?v={{ .YouTubeVideoId }}" class="cos-icon-btn cos-icon-btn-yt" target="_blank" rel="noopener" title="Watch on YouTube"><i class="fab fa-youtube"></i></a>
+          {{- end -}}
+          {{- if .SpotifyLink -}}
+          <a href="{{ .SpotifyLink }}" class="cos-icon-btn cos-icon-btn-sp" target="_blank" rel="noopener" title="Listen on Spotify"><i class="fab fa-spotify"></i></a>
+          {{- end -}}
+          {{- if .APLink -}}
+          <a href="{{ .APLink }}" class="cos-icon-btn cos-icon-btn-ap" target="_blank" rel="noopener" title="Apple Podcasts"><i class="fas fa-podcast"></i></a>
+          {{- end -}}
+        </div>
+      </div>
+    </div>
+    {{- end -}}
+  </div>
+</div>
+
+<script>
+(function() {
+  var search = document.getElementById('cos-guest-search');
+  var rows = document.querySelectorAll('.cos-guest-row');
+  if (!search) return;
+  search.addEventListener('input', function() {
+    var q = this.value.toLowerCase().trim();
+    rows.forEach(function(row) {
+      var name = row.dataset.name || '';
+      var topic = row.dataset.topic || '';
+      row.style.display = (!q || name.includes(q) || topic.includes(q)) ? '' : 'none';
+    });
+  });
+})();
+</script>
+
+{{- partial "footer.html" . -}}
+
+{{- end -}}

@@ -20,7 +20,7 @@
     {{ end }}
 */}}
 {{ $guest := dict }}
-{{ with index hugo.Data.guests . }}
+{{ with index site.Data.guests . }}
   {{ $guest = . }}
 {{ end }}
 

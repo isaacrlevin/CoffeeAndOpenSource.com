@@ -1,5 +1,5 @@
 {{ $dataJ := slice }}
-{{ range hugo.Data.guests }}
+{{ range site.Data.guests }}
   {{ $dataJ = $dataJ | append . }}
 {{ end }}
 {{ $sortOrder := "asc"}}
@@ -24,17 +24,16 @@
 
 {{ $totalGuests := len $filteredGuests }}
 {{ $pageSize := 15 }}
-
 {{ $needsPaging := gt $totalGuests $pageSize }}
 {{ $uniqueId := printf "schedule-%s" ($.Get 0) }}
 
-<div id="{{ $uniqueId }}" data-page-size="{{ $pageSize }}" data-total="{{ $totalGuests }}">
-<table style="width: 100%">
+<div id="{{ $uniqueId }}" data-page-size="{{ $pageSize }}" data-total="{{ $totalGuests }}" class="cos-schedule-wrap" style="padding:0;max-width:100%">
+<table class="cos-schedule-table">
   <thead>
     <tr>
-      <th style="width: 25%">Date</th>
-      <th style="width: 50%">Topic</th>
-      <th style="width: 25%">Guest</th>
+      <th style="width:22%">Date</th>
+      <th style="width:52%">Topic</th>
+      <th style="width:26%">Guest</th>
     </tr>
   </thead>
   <tbody class="schedule-tbody">
@@ -44,82 +43,61 @@
       {{ if ne .YouTubeVideoId "" }}
       <td><a href="/guest/{{ .PartitionKey }}.html">{{ .Topic }}</a></td>
       {{ else }}
-      <td>
-        <a href="https://twitch.tv/isaacrlevin" target="_blank">{{ .Topic }}</a>
-      </td>
+      <td><a href="https://twitch.tv/isaacrlevin" target="_blank" rel="noopener">{{ .Topic }}</a></td>
       {{ end }}
-      <td><a href="{{ .GuestHandle }}" target="_blank">{{ .GuestName }}</a></td>
+      <td><a href="{{ .GuestHandle }}" target="_blank" rel="noopener">{{ .GuestName }}</a></td>
     </tr>
     {{ end }}
   </tbody>
 </table>
 
 {{ if $needsPaging }}
-<div class="pagination-controls" style="margin-top: 20px; text-align: center;">
-  <div style="display: inline-block;">
-    <button class="page-btn prev-btn" style="margin: 0 5px; padding: 5px 10px; border: 1px solid #ccc; background: white; cursor: pointer;">&laquo; Previous</button>
-    <span class="page-numbers"></span>
-    <button class="page-btn next-btn" style="margin: 0 5px; padding: 5px 10px; border: 1px solid #ccc; background: white; cursor: pointer;">Next &raquo;</button>
-  </div>
-  <div class="page-info" style="margin-top: 10px; font-size: 0.9em; color: #666;"></div>
+<div class="cos-schedule-pagination">
+  <button class="prev-btn">&laquo; Previous</button>
+  <span class="page-numbers"></span>
+  <button class="next-btn">Next &raquo;</button>
+  <span class="page-info" style="font-size:11px;color:#aaa;margin-left:8px"></span>
 </div>
 
 <script>
 (function() {
-  const container = document.getElementById('{{ $uniqueId }}');
-  const rows = container.querySelectorAll('.schedule-row');
-  const pageSize = parseInt(container.dataset.pageSize);
-  const total = parseInt(container.dataset.total);
-  const totalPages = Math.ceil(total / pageSize);
-  let currentPage = 1;
+  var container = document.getElementById('{{ $uniqueId }}');
+  var rows = container.querySelectorAll('.schedule-row');
+  var pageSize = parseInt(container.dataset.pageSize);
+  var total = parseInt(container.dataset.total);
+  var totalPages = Math.ceil(total / pageSize);
+  var currentPage = 1;
 
-  const prevBtn = container.querySelector('.prev-btn');
-  const nextBtn = container.querySelector('.next-btn');
-  const pageNumbers = container.querySelector('.page-numbers');
-  const pageInfo = container.querySelector('.page-info');
+  var pagination = container.querySelector('.cos-schedule-pagination');
+  var prevBtn = pagination.querySelector('.prev-btn');
+  var nextBtn = pagination.querySelector('.next-btn');
+  var pageNumbers = pagination.querySelector('.page-numbers');
+  var pageInfo = pagination.querySelector('.page-info');
 
   function showPage(page) {
     currentPage = Math.max(1, Math.min(page, totalPages));
-    const start = (currentPage - 1) * pageSize;
-    const end = start + pageSize;
-
-    rows.forEach((row, index) => {
-      row.style.display = (index >= start && index < end) ? '' : 'none';
+    var start = (currentPage - 1) * pageSize;
+    var end = start + pageSize;
+    rows.forEach(function(row, i) {
+      row.style.display = (i >= start && i < end) ? '' : 'none';
     });
-
     prevBtn.disabled = currentPage === 1;
-    prevBtn.style.opacity = currentPage === 1 ? '0.5' : '1';
-    prevBtn.style.cursor = currentPage === 1 ? 'not-allowed' : 'pointer';
-
     nextBtn.disabled = currentPage === totalPages;
-    nextBtn.style.opacity = currentPage === totalPages ? '0.5' : '1';
-    nextBtn.style.cursor = currentPage === totalPages ? 'not-allowed' : 'pointer';
-
     pageNumbers.innerHTML = '';
-    for (let i = 1; i <= totalPages; i++) {
-      const pageBtn = document.createElement(i === currentPage ? 'span' : 'a');
-      pageBtn.textContent = i;
-      pageBtn.style.cssText = 'margin: 0 5px; padding: 5px 10px; border: 1px solid #ccc; text-decoration: none; cursor: pointer; display: inline-block;';
-
-      if (i === currentPage) {
-        pageBtn.style.backgroundColor = '#007bff';
-        pageBtn.style.color = 'white';
-      } else {
-        pageBtn.href = '#';
-        pageBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          showPage(i);
-        });
+    for (var i = 1; i <= totalPages; i++) {
+      var el = document.createElement(i === currentPage ? 'span' : 'a');
+      el.textContent = i;
+      el.className = i === currentPage ? 'active' : '';
+      el.style.cssText = 'margin:0 2px;padding:5px 10px;border:1.5px solid #f0f0f0;border-radius:6px;font-size:12px;cursor:pointer;display:inline-block;' + (i === currentPage ? 'background:#F39200;border-color:#F39200;color:white;' : 'color:#111;text-decoration:none;');
+      if (i !== currentPage) {
+        (function(p){ el.href='#'; el.addEventListener('click', function(e){ e.preventDefault(); showPage(p); }); })(i);
       }
-      pageNumbers.appendChild(pageBtn);
+      pageNumbers.appendChild(el);
     }
-
-    pageInfo.textContent = `Showing ${start + 1} to ${Math.min(end, total)} of ${total} guests`;
+    pageInfo.textContent = 'Showing ' + (start+1) + '–' + Math.min(end, total) + ' of ' + total;
   }
-
-  prevBtn.addEventListener('click', () => showPage(currentPage - 1));
-  nextBtn.addEventListener('click', () => showPage(currentPage + 1));
-
+  prevBtn.addEventListener('click', function(){ showPage(currentPage-1); });
+  nextBtn.addEventListener('click', function(){ showPage(currentPage+1); });
   showPage(1);
 })();
 </script>

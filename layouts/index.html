@@ -1,0 +1,62 @@
+{{- define "main" -}}
+
+{{- partial "navbar.html" . -}}
+
+{{/* Build sorted guest list */}}
+{{- $dataJ := slice -}}
+{{- range site.Data.guests -}}
+  {{- $dataJ = $dataJ | append . -}}
+{{- end -}}
+{{- $published := where $dataJ "IsPublished" true -}}
+{{- $sorted := sort $published "RowKey" "desc" -}}
+
+<section class="cos-hero">
+  <div class="cos-hero-inner">
+    <div class="cos-hero-content">
+      <div class="cos-eyebrow"><i class="fas fa-microphone-alt"></i>&nbsp; New episode every week</div>
+      <h1 class="cos-hero-h1">Open Source<br>Conversations<br><span>Over Coffee</span></h1>
+      <p class="cos-hero-sub">{{ .Site.Params.description }}</p>
+      <div class="cos-platform-row">
+        <span class="cos-platform-label">Listen on</span>
+        <a href="https://isaacl.dev/podcast-spotify" class="cos-pill cos-pill-sp" target="_blank" rel="noopener"><i class="fab fa-spotify"></i> Spotify</a>
+        <a href="https://isaacl.dev/podcast-apple" class="cos-pill cos-pill-ap" target="_blank" rel="noopener"><i class="fas fa-podcast"></i> Apple</a>
+        <a href="https://isaacl.dev/podcast-youtube" class="cos-pill cos-pill-yt" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
+      </div>
+    </div>
+    <div class="cos-hero-art">
+      <img src="/images/logo.png" alt="Coffee &amp; Open Source logo">
+    </div>
+  </div>
+</section>
+
+<div class="cos-section">
+  <div class="cos-section-header">
+    <h2 class="cos-section-title">Recent Episodes</h2>
+    <a href="/guests.html" class="cos-see-all">See all {{ len $published }} guests →</a>
+  </div>
+  <div class="cos-ep-grid">
+    {{- range first 6 $sorted -}}
+      {{- partial "guest.html" . -}}
+    {{- end -}}
+  </div>
+</div>
+
+<section class="cos-host-strip">
+  <div class="cos-host-strip-inner">
+    <div class="cos-host-avatar">
+      <img src="/images/profileimage.jpg" alt="Isaac Levin">
+    </div>
+    <div class="cos-host-info">
+      <div class="cos-host-name">Hosted by Isaac Levin</div>
+      <div class="cos-host-bio">Software engineer, open source enthusiast, and perpetual coffee drinker. Broadcasting conversations with the people building the tools the community depends on — one cup at a time.</div>
+    </div>
+    <div class="cos-host-actions">
+      <a href="https://isaacl.dev/podcast-spotify" class="cos-pill cos-pill-outline" target="_blank" rel="noopener"><i class="fab fa-spotify"></i> Follow on Spotify</a>
+      <a href="https://www.youtube.com/channel/{{ .Site.Params.footer.youtube.link }}" class="cos-pill cos-pill-outline" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube Channel</a>
+    </div>
+  </div>
+</section>
+
+{{- partial "footer.html" . -}}
+
+{{- end -}}
