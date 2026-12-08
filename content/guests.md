@@ -187,7 +187,7 @@ guests_refs:
 - jonathan-archer
 - emily-lovell
 - andrea-griffiths
-- gwyneth-pena-siguenza
+- gps
 - mike-hartington
 - ran-aroussi
 - karina-chow
