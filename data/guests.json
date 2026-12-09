@@ -5891,9 +5891,9 @@
   },
   "vlad-ionescu-2": {
     "PartitionKey": "vlad-ionescu-2",
-    "RowKey": 20270105,
-    "DateTimeAsString": "01/05/2027, 11:00:00 AM",
-    "DateTimeUTC": "2027-01-05T19:00:00.000Z",
+    "RowKey": 20270126,
+    "DateTimeAsString": "01/26/2027, 11:00:00 AM",
+    "DateTimeUTC": "2027-01-26T19:00:00.000Z",
     "GuestName": "Vlad Ionescu Returns!",
     "GuestHandle": "https://twitter.com/VladAIonescu",
     "GuestLink": "",
