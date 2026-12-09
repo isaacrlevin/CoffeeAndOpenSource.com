@@ -5921,9 +5921,9 @@
   },
   "hassan-habib": {
     "PartitionKey": "hassan-habib",
-    "RowKey": 20261229,
-    "DateTimeAsString": "12/29/2026, 11:00:00 AM",
-    "DateTimeUTC": "2026-12-29T19:00:00.000Z",
+    "RowKey": 20270112,
+    "DateTimeAsString": "01/12/2027, 11:00:00 AM",
+    "DateTimeUTC": "2027-01-12T19:00:00.000Z",
     "GuestName": "Hassan Habib",
     "GuestHandle": "https://x.com/HassanRezkHabib",
     "GuestLink": "https://www.hassanhabib.com/",
