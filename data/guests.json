@@ -5843,9 +5843,9 @@
   },
   "elio-struyf": {
     "PartitionKey": "elio-struyf",
-    "RowKey": 20261222,
-    "DateTimeAsString": "12/22/2026, 11:00:00 AM",
-    "DateTimeUTC": "2026-12-22T19:00:00.000Z",
+    "RowKey": 20270202,
+    "DateTimeAsString": "02/02/2027, 11:00:00 AM",
+    "DateTimeUTC": "2027-02-02T19:00:00.000Z",
     "GuestName": "Elio Struyf",
     "GuestHandle": "https://bsky.app/profile/eliostruyf.com",
     "GuestLink": "https://eliostruyf.com/",
