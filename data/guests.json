@@ -5993,5 +5993,36 @@
         "Identity Server": "https://identityserver.com"
       }
     ]
+  },
+  "andrew-arnott": {
+    "PartitionKey": "andrew-arnott",
+    "RowKey": 20270209,
+    "DateTimeAsString": "02/09/2027, 11:00:00 AM",
+    "DateTimeUTC": "2027-02-09T19:00:00.000Z",
+    "GuestName": "Andrew Arnott",
+    "GuestHandle": "https://github.com/AArnott",
+    "GuestLink": "https://blog.nerdbank.net",
+    "IsPublished": false,
+    "Topic": "Making .NET Serialization Fast, Simple, and Open Source",
+    "YouTubeVideoId": "",
+    "GuestBio": "Andrew Arnott works on the Visual Studio Platform team at Microsoft and develops open-source software. His projects include Nerdbank.MessagePack, a .NET MessagePack serialization library focused on performance and simplicity.",
+    "HaveAudio": false,
+    "SpotifyLink": "",
+    "AmazonLink": "",
+    "APLink": "",
+    "Socials": [
+      {
+        "GitHub": "https://github.com/AArnott"
+      },
+      {
+        "X": "https://x.com/aarnott"
+      },
+      {
+        "Keybase": "https://keybase.io/aarnott"
+      },
+      {
+        "Website": "https://blog.nerdbank.net"
+      }
+    ]
   }
 }
