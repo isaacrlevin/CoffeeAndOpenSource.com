@@ -5779,8 +5779,8 @@
   "mike-hartington": {
     "PartitionKey": "mike-hartington",
     "RowKey": 20261215,
-    "DateTimeAsString": "12/15/2026, 11:00:00 AM",
-    "DateTimeUTC": "2026-12-15T19:00:00.000Z",
+    "DateTimeAsString": "12/15/2026, 1:00:00 PM",
+    "DateTimeUTC": "2026-12-15T21:00:00.000Z",
     "GuestName": "Mike Hartington",
     "GuestHandle": "https://twitter.com/mhartington",
     "GuestLink": "https://mhartington.io/",
